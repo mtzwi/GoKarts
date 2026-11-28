@@ -1,6 +1,6 @@
 package rentas;
 
-import karts.kart;
+import karts.Kart;
 
 public class DetalleKart{
     private Kart kart;

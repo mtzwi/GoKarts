@@ -3,7 +3,7 @@ package rentas;
 import usuarios.Usuario;
 import karts.Kart;
 
-import java.Util.ArrayList;
+import java.util.ArrayList;
 
 public class Renta implements DatosRecibo{
     private final Usuario usuario;
