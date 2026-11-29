@@ -7,10 +7,10 @@ import java.util.ArrayList;
 
 public class Renta implements DatosRecibo{
     private final Usuario usuario;
-    private final java.util.ArrayList<DetalleKart> detallesKarts;
+    private final ArrayList<DetalleKart> detallesKarts;
     private boolean finalizada;
 
-    Renta (Usuario usuario){
+    public Renta (Usuario usuario){
         if(usuario == null){
             throw new IllegalArgumentException("El usuario no puede ser nulo");
         }
@@ -18,7 +18,7 @@ public class Renta implements DatosRecibo{
         this.detallesKarts = new ArrayList <> ();
         this.finalizada = false;
     }
-    void agregarKartRenta(Kart kart, int horas){
+    public void agregarKartRenta(Kart kart, int horas){
         DetalleKart detalle = new DetalleKart(kart, horas);
         if(detallesKarts.size() >= 3){
             throw new IllegalArgumentException("Una renta no puede contener mas de tres karts");
@@ -28,11 +28,24 @@ public class Renta implements DatosRecibo{
         }
 
         for(int i=0; i<detallesKarts.size(); i++){
-            if(detallesKarts.getKart().getNumero() == kart.getNumero()){
-                throw new IllegalArgumentException("El kart ya se encunentra en la renta");
+            if(detallesKarts.get(i).getKart().getNumero() == kart.getNumero()){
+                throw new IllegalArgumentException("El kart ya se encuentra en la renta");
             }
         }
-        detalles.add(detalle);
+        detallesKarts.add(detalle);
+    }
+    void iniciar(){
+        if(finalizada){
+            throw new IllegalArgumentException("No se puede iniciar una renta finalizada");
+        }
+    for(int i=0; i<detallesKarts.size(); i++){
+        if(detallesKarts.get(i).getKart().getEstado()){
+            throw new IllegalArgumentException("El kart "+ detallesKarts.get(i).getKart().getNumero() + " se encuentra ocupado");
+        }
+    }
+    for(int i=0; i< detallesKarts.size(); i++){
+        detallesKarts.get(i).getKart().cambiarEstado(true);
+        } 
     }
     @Override
     public Usuario getUsuario(){
@@ -46,7 +59,7 @@ public class Renta implements DatosRecibo{
     public double calcularSubtotal(){
         double subtotal = 0;
         for(int i=0; i<detallesKarts.size(); i++){
-            subtotal += detalle.calcularCosto();
+            subtotal += detallesKarts.get(i).calcularCosto();
         }
         return subtotal;
     }
