@@ -1,5 +1,7 @@
 package rentas;
 
+import java.util.ArrayList;
+
 public class Recibo{
     
     public String generar(DatosRecibo renta){
@@ -12,7 +14,11 @@ public class Recibo{
         recibo += "Tipo de usuario: " + renta.getUsuario().getTipo() + "\n";
         recibo += "\n -------- KARTS RENTADOS -------- \n";
 
+        ArrayList<DetalleKart> detalles = renta.getDetalles();
+        
         for(int i=0; i<renta.getDetalles().size(); i++){
+            
+            DetalleKart detalle = detalles.get(i);
             recibo += "Número de kart: " + detalle.getKart().getNumero() + "\n";
             recibo += "Tipo de kart: " + detalle.getKart().getTipo() + "\n";
             recibo += "Horas: " + detalle.getHoras() + "\n";
@@ -23,5 +29,7 @@ public class Recibo{
         recibo += "Subtotal: $" + renta.calcularSubtotal() + "\n";
         recibo += "Descuento $" + renta.calcularDescuento() + "\n";
         recibo += "Total $" + renta.calcularTotal() + "\n";
+
+        return recibo;
     }
 }
