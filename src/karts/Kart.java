@@ -2,29 +2,29 @@ package karts;
 
 public abstract class Kart {
     private final int numero;
-    private boolean enUso;
+    private boolean estado;
 
     protected Kart(int numero) {
         if (numero <= 0) {
             throw new IllegalArgumentException("El número de kart debe ser mayor que cero.");
         }
         this.numero = numero;
-        this.enUso = false;
+        this.estado = false;
     }
 
     public int getNumero() {
         return numero;
     }
 
-    public boolean isEnUso() {
-        return enUso;
+    public boolean getEstado() {
+        return estado;
     }
 
     public void cambiarEstado(boolean nuevoEstadoEnUso) {
-        if (this.enUso && nuevoEstadoEnUso) {
+        if (this.estado && nuevoEstadoEnUso) {
             throw new IllegalStateException("El kart #" + numero + " ya está en uso.");
         }
-        this.enUso = nuevoEstadoEnUso;
+        this.estado = nuevoEstadoEnUso;
     }
 
     public int calcularCosto(int horas) {

@@ -1,7 +1,7 @@
 package karts;
 
 public class KartDoble extends Kart {
-    private static final int TARIFA_DOBLE = 500;
+    private static final int TARIFA_DOBLE = 400;
 
     public KartDoble(int numero) {
         super(numero);
