@@ -1,6 +1,6 @@
 package usuarios;
 
-import static org.junit.Assert.*;
+import org.junit.Assert;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -29,7 +29,7 @@ public class SocioTest {
         double totalConDescuento = socio.calcularTotalFinal(costo);
 
         // Then
-        assertTrue(puedeRentarDosHoras);
-        assertEquals(180.0, totalConDescuento, 0.01);
+        Assert.assertTrue(puedeRentarDosHoras);
+        Assert.assertEquals(180.0, totalConDescuento, 0.01);
     }
 }

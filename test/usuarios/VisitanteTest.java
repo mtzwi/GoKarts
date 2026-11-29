@@ -1,6 +1,6 @@
 package usuarios;
 
-import static org.junit.Assert.*;
+import org.junit.Assert;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -30,8 +30,8 @@ public class VisitanteTest {
         double totalFinal = visitante.calcularTotalFinal(costo);
 
         // Then
-        assertTrue(puedeUnaHora);
-        assertFalse(puedeDosHoras);
-        assertEquals(300.0, totalFinal, 0.01);
+        Assert.assertTrue(puedeUnaHora);
+        Assert.assertFalse(puedeDosHoras);
+        Assert.assertEquals(300.0, totalFinal, 0.01);
     }
 }
