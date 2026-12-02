@@ -61,4 +61,63 @@ public class RegistroUsuariosTest {
         // Then
         Assert.assertEquals(1, registro.getCantidadUsuarios());
     }
+
+    @Test
+    public void registraSocioYVisitanteYLosEncuentraPorId() {
+        // Given
+        registro.registrarSocio("S1", "Ana");
+        registro.registrarVisitante("V1", "Luis");
+
+        // When
+        Usuario socio = registro.buscarPorId("S1");
+        Usuario visitante = registro.buscarPorId("V1");
+
+        // Then
+        Assert.assertEquals(2, registro.getCantidadUsuarios());
+        Assert.assertEquals("Socio", socio.getTipo());
+        Assert.assertEquals("Visitante", visitante.getTipo());
+    }
+
+    @Test
+    public void rechazaIdDuplicado() {
+        // Given
+        registro.registrarSocio("S1", "Ana");
+
+        // When
+        IllegalArgumentException error = Assert.assertThrows(
+            IllegalArgumentException.class,
+            () -> registro.registrarVisitante("S1", "Luis")
+        );
+
+        // Then
+        Assert.assertEquals("Ya existe un usuario registrado con el id: S1", error.getMessage());
+        Assert.assertEquals(1, registro.getCantidadUsuarios());
+    }
+
+    @Test
+    public void buscarIdInexistenteDevuelveNull() {
+        // Given
+        registro.registrarSocio("S1", "Ana");
+
+        // When
+        Usuario encontrado = registro.buscarPorId("NO-EXISTE");
+
+        // Then
+        Assert.assertNull(encontrado);
+    }
+
+    @Test
+    public void rechazaIdVacioAlRegistrar() {
+        // Given
+        String idVacio = "";
+
+        // When
+        IllegalArgumentException error = Assert.assertThrows(
+            IllegalArgumentException.class,
+            () -> registro.registrarSocio(idVacio, "Ana")
+        );
+
+        // Then
+        Assert.assertEquals("El id del usuario no puede estar vacío", error.getMessage());
+    }
 }

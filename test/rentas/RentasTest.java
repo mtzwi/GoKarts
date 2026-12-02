@@ -65,5 +65,157 @@ public void agregarKartVisitanteConDosHoras(){
     );
 
     Assert.assertEquals(0, renta.getDetalles().size());
-}
+    }
+
+    @Test
+    public void rechazaUsuarioNulo() {
+        // Given
+        Usuario usuarioNulo = null;
+
+        // When
+        IllegalArgumentException error = Assert.assertThrows(
+            IllegalArgumentException.class,
+            () -> new Renta(usuarioNulo)
+        );
+
+        // Then
+        Assert.assertEquals("El usuario no puede ser nulo", error.getMessage());
+    }
+
+    @Test
+    public void rechazaIniciarRentaSinKarts() {
+        // Given
+        Renta renta = new Renta(socio);
+
+        // When
+        IllegalStateException error = Assert.assertThrows(
+            IllegalStateException.class,
+            () -> renta.iniciar()
+        );
+
+        // Then
+        Assert.assertEquals("Una renta debe contener al menos un kart", error.getMessage());
+    }
+
+    @Test
+    public void rechazaMasDeTresKartsEnUnaRenta() {
+        // Given
+        Renta renta = new Renta(socio);
+        renta.agregarKartRenta(kartInfantil, 1);
+        renta.agregarKartRenta(kartAdulto, 1);
+        renta.agregarKartRenta(new KartDoble(3), 1);
+
+        // When
+        IllegalArgumentException error = Assert.assertThrows(
+            IllegalArgumentException.class,
+            () -> renta.agregarKartRenta(new KartInfantil(4), 1)
+        );
+
+        // Then
+        Assert.assertEquals("Una renta no puede tener más de tres karts", error.getMessage());
+        Assert.assertEquals(3, renta.getDetalles().size());
+    }
+
+    @Test
+    public void rechazaKartOcupadoAlAgregar() {
+        // Given
+        kartInfantil.cambiarEstado(true);
+        Renta renta = new Renta(socio);
+
+        // When
+        IllegalStateException error = Assert.assertThrows(
+            IllegalStateException.class,
+            () -> renta.agregarKartRenta(kartInfantil, 1)
+        );
+
+        // Then
+        Assert.assertEquals("El kart 1 se encuentra ocupado", error.getMessage());
+        Assert.assertEquals(0, renta.getDetalles().size());
+    }
+
+    @Test
+    public void rechazaKartDuplicadoEnLaRenta() {
+        // Given
+        Renta renta = new Renta(socio);
+        renta.agregarKartRenta(kartInfantil, 1);
+
+        // When
+        IllegalArgumentException error = Assert.assertThrows(
+            IllegalArgumentException.class,
+            () -> renta.agregarKartRenta(kartInfantil, 1)
+        );
+
+        // Then
+        Assert.assertEquals("El kart ya se encuentra en la renta", error.getMessage());
+        Assert.assertEquals(1, renta.getDetalles().size());
+    }
+
+    @Test
+    public void rechazaAgregarKartDespuesDeIniciar() {
+        // Given
+        Renta renta = new Renta(socio);
+        renta.agregarKartRenta(kartInfantil, 1);
+        renta.iniciar();
+
+        // When
+        IllegalArgumentException error = Assert.assertThrows(
+            IllegalArgumentException.class,
+            () -> renta.agregarKartRenta(kartAdulto, 1)
+        );
+
+        // Then
+        Assert.assertEquals("No se puede modificar una renta iniciada o finalizada", error.getMessage());
+    }
+
+    @Test
+    public void rechazaAgregarKartDespuesDeFinalizar() {
+        // Given
+        Renta renta = new Renta(socio);
+        renta.agregarKartRenta(kartInfantil, 1);
+        renta.iniciar();
+        renta.finalizar();
+
+        // When
+        IllegalArgumentException error = Assert.assertThrows(
+            IllegalArgumentException.class,
+            () -> renta.agregarKartRenta(kartAdulto, 1)
+        );
+
+        // Then
+        Assert.assertEquals("No se puede modificar una renta iniciada o finalizada", error.getMessage());
+    }
+
+    @Test
+    public void rechazaFinalizarRentaNoIniciada() {
+        // Given
+        Renta renta = new Renta(socio);
+        renta.agregarKartRenta(kartInfantil, 1);
+
+        // When
+        IllegalStateException error = Assert.assertThrows(
+            IllegalStateException.class,
+            () -> renta.finalizar()
+        );
+
+        // Then
+        Assert.assertEquals("La renta no se encuentra iniciada", error.getMessage());
+        Assert.assertFalse(renta.estaFinalizada());
+    }
+
+    @Test
+    public void finalizarRentaLiberaSusKarts() {
+        // Given
+        Renta renta = new Renta(socio);
+        renta.agregarKartRenta(kartInfantil, 1);
+        renta.agregarKartRenta(kartAdulto, 1);
+        renta.iniciar();
+
+        // When
+        renta.finalizar();
+
+        // Then
+        Assert.assertFalse(kartInfantil.getEstado());
+        Assert.assertFalse(kartAdulto.getEstado());
+        Assert.assertTrue(renta.estaFinalizada());
+    }
 }

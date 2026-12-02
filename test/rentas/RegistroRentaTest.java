@@ -73,5 +73,100 @@ public class RegistroRentaTest {
      Assert.assertFalse(kart1.getEstado());
      Assert.assertTrue(kart2.getEstado());
     }
-    
+
+    @Test
+    public void rechazaRentaNula() {
+        // Given
+        Renta rentaNula = null;
+
+        // When
+        IllegalArgumentException error = Assert.assertThrows(
+            IllegalArgumentException.class,
+            () -> registroRentas.registrarRenta(rentaNula)
+        );
+
+        // Then
+        Assert.assertEquals("La renta no puede ser nula", error.getMessage());
+    }
+
+    @Test
+    public void rechazaRentaDuplicada() {
+        // Given
+        Renta renta = new Renta(socio);
+        renta.agregarKartRenta(kart1, 1);
+        registroRentas.registrarRenta(renta);
+
+        // When
+        IllegalArgumentException error = Assert.assertThrows(
+            IllegalArgumentException.class,
+            () -> registroRentas.registrarRenta(renta)
+        );
+
+        // Then
+        Assert.assertEquals("La renta ya se encuentra registrada", error.getMessage());
+        Assert.assertEquals(1, registroRentas.getCantidadRentas());
+    }
+
+    @Test
+    public void finalizarRentaLiberaSusKarts() {
+        // Given
+        Renta renta = new Renta(socio);
+        renta.agregarKartRenta(kart1, 1);
+        registroRentas.registrarRenta(renta);
+
+        // When
+        registroRentas.finalizarRenta(renta);
+
+        // Then
+        Assert.assertFalse(kart1.getEstado());
+        Assert.assertTrue(renta.estaFinalizada());
+    }
+
+    @Test
+    public void rechazaFinalizarRentaNoRegistrada() {
+        // Given
+        Renta renta = new Renta(socio);
+        renta.agregarKartRenta(kart1, 1);
+
+        // When
+        IllegalArgumentException error = Assert.assertThrows(
+            IllegalArgumentException.class,
+            () -> registroRentas.finalizarRenta(renta)
+        );
+
+        // Then
+        Assert.assertEquals("La renta no se encuentra registrada", error.getMessage());
+        Assert.assertFalse(kart1.getEstado());
+    }
+
+    @Test
+    public void getRentasDevuelveUnaCopia() {
+        // Given
+        Renta renta = new Renta(socio);
+        renta.agregarKartRenta(kart1, 1);
+        registroRentas.registrarRenta(renta);
+
+        // When
+        registroRentas.getRentas().clear();
+
+        // Then
+        Assert.assertEquals(1, registroRentas.getRentas().size());
+    }
+
+    @Test
+    public void contadorDeRentasEsPorInstancia() {
+        // Given
+        Renta renta = new Renta(socio);
+        renta.agregarKartRenta(kart1, 1);
+        registroRentas.registrarRenta(renta);
+        RegistroRenta otroRegistro = new RegistroRenta();
+
+        // When
+        int totalOtroRegistro = otroRegistro.getCantidadRentas();
+
+        // Then
+        Assert.assertEquals(1, registroRentas.getCantidadRentas());
+        Assert.assertEquals(0, totalOtroRegistro);
+    }
+
 }
