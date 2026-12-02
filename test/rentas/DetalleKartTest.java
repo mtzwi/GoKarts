@@ -27,13 +27,23 @@ public class DetalleKartTest {
         //Then
         Assert.assertEquals(500, resultado, 0.001);
     }
-    @Test 
+   @Test
     public void crearDetalleCeroTest(){
-        //Given
-        int horas=0;
-        //When Then
-        Assert.assertThrows(IllegalArgumentException.class, ()-> new DetalleKart(kart, horas));
 
-    }
+    // Given
+    int horas = 0;
+
+    // When
+    IllegalArgumentException excepcion = Assert.assertThrows(
+        IllegalArgumentException.class,
+        () -> new DetalleKart(kart, horas)
+    );
+
+    // Then
+    Assert.assertEquals(
+        "Las horas deben ser mayores que cero",
+        excepcion.getMessage()
+    );
+}
 
 }

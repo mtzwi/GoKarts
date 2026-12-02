@@ -13,7 +13,7 @@ public class DatosReciboS implements  DatosRecibo{
         usuario = registro.registrarSocio("01", "Pedro");
         detalles = new ArrayList<>();
         detalles.add(new DetalleKart(new KartInfantil(1), 2));
-        detalles.add(new DetalleKart(new KartInfantil(2), 1));
+        detalles.add(new DetalleKart(new KartAdulto(2), 1));
 
     }
       @Override

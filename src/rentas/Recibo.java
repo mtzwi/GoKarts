@@ -16,7 +16,7 @@ public class Recibo{
 
         ArrayList<DetalleKart> detalles = renta.getDetalles();
         
-        for(int i=0; i<renta.getDetalles().size(); i++){
+        for(int i=0; i<detalles.size(); i++){
             
             DetalleKart detalle = detalles.get(i);
             recibo += "Número de kart: " + detalle.getKart().getNumero() + "\n";
