@@ -10,7 +10,7 @@ public class RegistroKarts {
             throw new IllegalArgumentException("El kart no puede ser nulo");
         }
         if(buscarPorNumero(kart.getNumero())!= null){
-            throw new IllegalArgumentException("Ya existe un kart con ese numero");
+            throw new IllegalArgumentException("Ya existe un kart con ese número");
         }
         karts.add(kart);
     }
@@ -37,6 +37,10 @@ public class RegistroKarts {
 
     public int getCantidadKarts(){
         return karts.size();
+    }
+
+    public ArrayList<Kart> obtenerTodos(){
+        return new ArrayList<>(karts);
     }
 
 }

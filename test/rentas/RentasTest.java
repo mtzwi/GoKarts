@@ -60,7 +60,7 @@ public void agregarKartVisitanteConDosHoras(){
 
     // Then
     Assert.assertEquals(
-        "Las horas superan el limite permitido por el usuario",
+        "Las horas superan el límite permitido por el usuario",
         excepcion.getMessage()
     );
 

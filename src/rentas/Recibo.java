@@ -27,8 +27,8 @@ public class Recibo{
 
         recibo += "------------------------------- \n";
         recibo += "Subtotal: $" + renta.calcularSubtotal() + "\n";
-        recibo += "Descuento $" + renta.calcularDescuento() + "\n";
-        recibo += "Total $" + renta.calcularTotal() + "\n";
+        recibo += "Descuento: $" + renta.calcularDescuento() + "\n";
+        recibo += "Total: $" + renta.calcularTotal() + "\n";
 
         return recibo;
     }
